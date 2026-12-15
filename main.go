@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/mintgryphon/assignment1/company"
 	"github.com/mintgryphon/assignment1/library"
 	"github.com/mintgryphon/assignment1/shapes"
 )
@@ -16,6 +17,7 @@ func main() {
 
 	for {
 		fmt.Println("\nMain Menu")
+		fmt.Println("3. Company")
 		fmt.Println("2. Shapes")
 		fmt.Println("1. Library")
 		fmt.Println("0. Exit")
@@ -28,6 +30,8 @@ func main() {
 		}
 
 		switch strings.TrimSpace(line) {
+		case "3":
+			company.RunDemo()
 		case "2":
 			shapes.PrintShapes()
 		case "1":
