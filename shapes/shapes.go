@@ -1,8 +1,11 @@
 package shapes
 
 import (
+	"bufio"
 	"fmt"
 	"math"
+	"os"
+	"strconv"
 	"strings"
 )
 
@@ -71,12 +74,38 @@ func shapeName(s Shape) string {
 	return fullName
 }
 
+func readFloat(reader *bufio.Reader, prompt string) float64 {
+	for {
+		fmt.Print(prompt)
+		line, err := reader.ReadString('\n')
+		if err != nil {
+			return 0
+		}
+		val, err := strconv.ParseFloat(strings.TrimSpace(line), 64)
+		if err != nil || math.IsNaN(val) || math.IsInf(val, 0) {
+			fmt.Println("Invalid number, try again.")
+			continue
+		}
+		return val
+	}
+}
+
 func PrintShapes() {
+	reader := bufio.NewReader(os.Stdin)
+
+	rectWidth := readFloat(reader, "Rectangle width: ")
+	rectHeight := readFloat(reader, "Rectangle height: ")
+	circleRadius := readFloat(reader, "Circle radius: ")
+	squareSide := readFloat(reader, "Square side: ")
+	triA := readFloat(reader, "Triangle side A: ")
+	triB := readFloat(reader, "Triangle side B: ")
+	triC := readFloat(reader, "Triangle side C: ")
+
 	list := []Shape{
-		Rectangle{Width: 4, Height: 5},
-		Circle{Radius: 3},
-		Square{Side: 4},
-		Triangle{SideA: 3, SideB: 4, SideC: 5},
+		Rectangle{Width: rectWidth, Height: rectHeight},
+		Circle{Radius: circleRadius},
+		Square{Side: squareSide},
+		Triangle{SideA: triA, SideB: triB, SideC: triC},
 	}
 
 	fmt.Println("\nShapes")
