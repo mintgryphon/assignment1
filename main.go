@@ -18,10 +18,10 @@ func main() {
 
 	for {
 		fmt.Println("\nMain Menu")
-		fmt.Println("4. Bank")
-		fmt.Println("3. Company")
-		fmt.Println("2. Shapes")
 		fmt.Println("1. Library")
+		fmt.Println("2. Shapes")
+		fmt.Println("3. Company")
+		fmt.Println("4. Bank")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
 
